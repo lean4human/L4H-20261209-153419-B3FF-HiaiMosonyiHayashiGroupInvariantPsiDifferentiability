@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153419-B3FF-HiaiMosonyiHayashiGroupInvariantPsiDifferentiability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite group and $u\\colon G\\to U(\\mathcal H)$ a unitary representation on a finite-dimensional complex Hilbert space. Let $\\rho_0,\\rho_1$ be faithful density matrices. For $k=0,1$ and $n\\ge 1$, define the density matrices averaged over the group by\n\n$$\n\\rho_{k,n}=\\frac{1}{|G|}\\sum_{g\\in G}u_g^{\\otimes n}\\rho_k^{\\otimes n}(u_g^{\\otimes n})^*.\n$$\n\nFor $0<s<1$, put\n\n$$\n\\psi_n(s)=\\log\\operatorname{Tr}\\!\\left(\\rho_{0,n}^{\\,s}\\rho_{1,n}^{\\,1-s}\\right),\n\\qquad\n\\psi(s)=\\lim_{n\\to\\infty}\\frac{\\psi_n(s)}{n}.\n$$\n\nAssume that the limit exists as a real number for every $s\\in(0,1)$. For every such choice of $G$, $u$, $\\rho_0$ and $\\rho_1$, is $\\psi$ differentiable at every point of $(0,1)$?",
+          "title": "Hiai–Mosonyi–Hayashi’s differentiability question for the group-invariant asymptotic overlap ψ (finite groups and faithful states)",
+          "value": "Tests whether differentiability can be used throughout the group-invariant setting to derive the Chernoff and Hoeffding error-exponent identities in Remark 4.7."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限群，$u\\colon G\\to U(\\mathcal H)$ 为其在有限维复希尔伯特空间 $\\mathcal H$ 上的酉表示。设 $\\rho_0,\\rho_1$ 为忠实密度矩阵。对 $k=0,1$ 和 $n\\ge 1$，定义在群上平均所得的密度矩阵\n\n$$\n\\rho_{k,n}=\\frac{1}{|G|}\\sum_{g\\in G}u_g^{\\otimes n}\\rho_k^{\\otimes n}(u_g^{\\otimes n})^*.\n$$\n\n对 $0<s<1$，令\n\n$$\n\\psi_n(s)=\\log\\operatorname{Tr}\\!\\left(\\rho_{0,n}^{\\,s}\\rho_{1,n}^{\\,1-s}\\right),\n\\qquad\n\\psi(s)=\\lim_{n\\to\\infty}\\frac{\\psi_n(s)}{n}.\n$$\n\n假定对每个 $s\\in(0,1)$，上述极限作为实数都存在。对任意这样的 $G$、$u$、$\\rho_0$ 和 $\\rho_1$，函数 $\\psi$ 是否在 $(0,1)$ 的每一点都可微？",
+          "title": "Hiai–Mosonyi–Hayashi 的群不变渐近重叠函数 ψ 可微性问题（有限群与忠实态）",
+          "value": "判定能否在群不变判别的一般情形下，通过可微性推导注 4.7 中的 Chernoff 与 Hoeffding 误差指数恒等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Fumio Hiai",
+          "Milán Mosonyi",
+          "Masahito Hayashi"
+        ],
+        "locator": "§7, first paragraph, p. 26, “The main open question of the present work is to show that this is indeed the case.” Definitions in §2, p. 3, Eq. (2.1), and §3, p. 5, Eq. (3.1) and Lemma 3.1(1).",
+        "path": "README.md",
+        "prior_credit": "Hiai, Mosonyi and Hayashi ask the differentiability question in §7. The fixed TrureTuring theorem gives a four-dimensional faithful pair and a two-element permutation group for which the limit exists at every interior parameter and ψ is not differentiable at s = 1/2. Finite groups with their discrete topology are compact, so this also refutes the general differentiability expectation.",
+        "revision": "9c99c109c4ef2d4b1f13229976770b4d349727e1",
+        "sha256": "94dee59809b8b51299ab7351acc07a0f6e1bdf966932b021cddbb66f9c6be13f"
+      },
+      "state": "preparing",
+      "target_digest": "73f15f8164b725fd09f881aa7f33c029871a98d2e9ea7ac152a7e5fd70fb97c0"
+    }
+  }
 }
