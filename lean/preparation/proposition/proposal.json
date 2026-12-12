@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite group and $u\\colon G\\to U(\\mathcal H)$ a unitary representation on a finite-dimensional complex Hilbert space.",
+      "id": "unitary-action",
+      "lean_fragment": "  ∀ (d : ℕ) (G : Type) [Group G] [Fintype G]\n    (u : G →* unitary (Matrix (Fin d) (Fin d) ℂ))\n    (ρ₀ ρ₁ : Matrix (Fin d) (Fin d) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Faithful means positive definite with trace one.",
+      "id": "faithful-states",
+      "lean_fragment": "    ρ₀.PosDef → Matrix.trace ρ₀ = 1 →\n    ρ₁.PosDef → Matrix.trace ρ₁ = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\rho_{k,n}=\\frac{1}{|G|}\\sum_{g\\in G}u_g^{\\otimes n}\\rho_k^{\\otimes n}(u_g^{\\otimes n})^*.\n$$",
+      "id": "finite-haar-average",
+      "lean_fragment": "noncomputable def GroupInvariantPsi.tensorPower {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) (n : ℕ) :\n    Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=\n  fun x y => ∏ j, A (x j) (y j)\n\n/-- The uniform Haar average of tensor-power conjugates in Eq. (2.1). -/\nnoncomputable def GroupInvariantPsi.twirlPower {d : ℕ} {G : Type*} [Group G] [Fintype G]\n    (u : G →* unitary (Matrix (Fin d) (Fin d) ℂ))\n    (ρ : Matrix (Fin d) (Fin d) ℂ) (n : ℕ) :\n    Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=\n  (Fintype.card G : ℂ)⁻¹ • ∑ g : G,\n    GroupInvariantPsi.tensorPower (u g : Matrix (Fin d) (Fin d) ℂ) n *\n      GroupInvariantPsi.tensorPower ρ n *\n      (GroupInvariantPsi.tensorPower (u g : Matrix (Fin d) (Fin d) ℂ) n).conjTranspose",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Matrix powers are defined by spectral functional calculus. The trace of the product of the two powers is positive real.",
+      "id": "spectral-powers",
+      "lean_fragment": "noncomputable def GroupInvariantPsi.matrixPower {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℂ) (s : ℝ) : Matrix ι ι ℂ :=\n  cfc (fun t : ℝ => t ^ s) A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\psi_n(s)=\\log\\operatorname{Tr}\\!\\left(\\rho_{0,n}^{\\,s}\\rho_{1,n}^{\\,1-s}\\right),\n\\qquad\n\\psi(s)=\\lim_{n\\to\\infty}\\frac{\\psi_n(s)}{n}.\n$$",
+      "id": "logarithmic-trace",
+      "lean_fragment": "noncomputable def GroupInvariantPsi.psiN {d : ℕ} {G : Type*} [Group G] [Fintype G]\n    (u : G →* unitary (Matrix (Fin d) (Fin d) ℂ))\n    (ρ₀ ρ₁ : Matrix (Fin d) (Fin d) ℂ) (n : ℕ) (s : ℝ) : ℝ :=\n  Real.log (Matrix.trace\n    (GroupInvariantPsi.matrixPower (GroupInvariantPsi.twirlPower u ρ₀ n) s *\n      GroupInvariantPsi.matrixPower (GroupInvariantPsi.twirlPower u ρ₁ n) (1 - s))).re\n\n/-- The limit in Eq. (3.1), with convergence required in the target. -/\nnoncomputable def GroupInvariantPsi.psi {d : ℕ} {G : Type*} [Group G] [Fintype G]\n    (u : G →* unitary (Matrix (Fin d) (Fin d) ℂ))\n    (ρ₀ ρ₁ : Matrix (Fin d) (Fin d) ℂ) (s : ℝ) : ℝ :=\n  limUnder atTop (fun n : ℕ => GroupInvariantPsi.psiN u ρ₀ ρ₁ n s / (n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that the limit exists as a real number for every $s\\in(0,1)$.",
+      "id": "pointwise-convergence",
+      "lean_fragment": "noncomputable def GroupInvariantPsi.psi {d : ℕ} {G : Type*} [Group G] [Fintype G]\n    (u : G →* unitary (Matrix (Fin d) (Fin d) ℂ))\n    (ρ₀ ρ₁ : Matrix (Fin d) (Fin d) ℂ) (s : ℝ) : ℝ :=\n  limUnder atTop (fun n : ℕ => GroupInvariantPsi.psiN u ρ₀ ρ₁ n s / (n : ℝ))\n\n/-- The §7 differentiability assertion for finite groups and faithful states. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (G : Type) [Group G] [Fintype G]\n    (u : G →* unitary (Matrix (Fin d) (Fin d) ℂ))\n    (ρ₀ ρ₁ : Matrix (Fin d) (Fin d) ℂ),\n    ρ₀.PosDef → Matrix.trace ρ₀ = 1 →\n    ρ₁.PosDef → Matrix.trace ρ₁ = 1 →\n    (∀ s ∈ Set.Ioo (0 : ℝ) 1,\n      Tendsto (fun n : ℕ => GroupInvariantPsi.psiN u ρ₀ ρ₁ n s / (n : ℝ)) atTop\n        (𝓝 (GroupInvariantPsi.psi u ρ₀ ρ₁ s))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such choice of $G$, $u$, $\\rho_0$ and $\\rho_1$, is $\\psi$ differentiable at every point of $(0,1)$?",
+      "id": "interior-differentiability",
+      "lean_fragment": "DifferentiableOn ℝ (GroupInvariantPsi.psi u ρ₀ ρ₁) (Set.Ioo 0 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9c99c109c4ef2d4b1f13229976770b4d349727e1",
+  "reading": {
+    "en": {
+      "contribution": "The target isolates the finite-group case with faithful states and makes pointwise convergence explicit. A faithful four-dimensional pair acted on by a two-element group yields an asymptotic overlap whose one-sided slopes differ at one half. The same example applies to the authors’ compact-group question.",
+      "credit": "Fumio Hiai, Milán Mosonyi and Masahito Hayashi posed the question in the opening paragraph of Section Seven of Quantum hypothesis testing with group symmetry. Trureturing supplied the formal counterexample cited in the problem references.",
+      "motivation": "Hiai, Mosonyi and Hayashi asked whether the group-invariant asymptotic overlap is differentiable throughout the open unit interval. This regularity would provide a route to the Chernoff, Hoeffding and Stein error-exponent identities discussed in their paper.",
+      "statement": "Let $G$ be a finite group and $u\\colon G\\to U(\\mathcal H)$ a unitary representation on a finite-dimensional complex Hilbert space. Let $\\rho_0,\\rho_1$ be faithful density matrices. For $k=0,1$ and $n\\ge 1$, define the density matrices averaged over the group by\n\n$$\n\\rho_{k,n}=\\frac{1}{|G|}\\sum_{g\\in G}u_g^{\\otimes n}\\rho_k^{\\otimes n}(u_g^{\\otimes n})^*.\n$$\n\nFor $0<s<1$, put\n\n$$\n\\psi_n(s)=\\log\\operatorname{Tr}\\!\\left(\\rho_{0,n}^{\\,s}\\rho_{1,n}^{\\,1-s}\\right),\n\\qquad\n\\psi(s)=\\lim_{n\\to\\infty}\\frac{\\psi_n(s)}{n}.\n$$\n\nAssume that the limit exists as a real number for every $s\\in(0,1)$. For every such choice of $G$, $u$, $\\rho_0$ and $\\rho_1$, is $\\psi$ differentiable at every point of $(0,1)$?",
+      "title": "Hiai–Mosonyi–Hayashi’s differentiability question for the group-invariant asymptotic overlap ψ (finite groups and faithful states)"
+    },
+    "zh": {
+      "contribution": "目标将问题限定为有限群和忠实态，并显式要求逐点收敛。由二元群作用的一对四维忠实态使渐近重叠函数在二分之一处的左右斜率不同。该反例也适用于原作者提出的紧群问题。",
+      "credit": "原问题由 Fumio Hiai、Milán Mosonyi 和 Masahito Hayashi 在《Quantum hypothesis testing with group symmetry》第七节首段提出。题面引文中登记的形式化反例由 Trureturing 给出。",
+      "motivation": "Hiai、Mosonyi 和 Hayashi 询问群不变渐近重叠函数是否在零与一之间处处可微。这项正则性可作为推导论文中 Chernoff、Hoeffding 和 Stein 误差指数恒等式的一条途径。",
+      "statement": "设 $G$ 为有限群，$u\\colon G\\to U(\\mathcal H)$ 为其在有限维复希尔伯特空间 $\\mathcal H$ 上的酉表示。设 $\\rho_0,\\rho_1$ 为忠实密度矩阵。对 $k=0,1$ 和 $n\\ge 1$，定义在群上平均所得的密度矩阵\n\n$$\n\\rho_{k,n}=\\frac{1}{|G|}\\sum_{g\\in G}u_g^{\\otimes n}\\rho_k^{\\otimes n}(u_g^{\\otimes n})^*.\n$$\n\n对 $0<s<1$，令\n\n$$\n\\psi_n(s)=\\log\\operatorname{Tr}\\!\\left(\\rho_{0,n}^{\\,s}\\rho_{1,n}^{\\,1-s}\\right),\n\\qquad\n\\psi(s)=\\lim_{n\\to\\infty}\\frac{\\psi_n(s)}{n}.\n$$\n\n假定对每个 $s\\in(0,1)$，上述极限作为实数都存在。对任意这样的 $G$、$u$、$\\rho_0$ 和 $\\rho_1$，函数 $\\psi$ 是否在 $(0,1)$ 的每一点都可微？",
+      "title": "Hiai–Mosonyi–Hayashi 的群不变渐近重叠函数 ψ 可微性问题（有限群与忠实态）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153419-B3FF-HiaiMosonyiHayashiGroupInvariantPsiDifferentiability",
+  "review_scope": {
+    "boundary_cases": "No derivative at zero or one is required. The value at copy count zero has no effect on convergence at infinity. In dimension zero a trace-one matrix cannot exist.",
+    "correspondence": {
+      "conclusion": "The proposition asserts real differentiability at every interior parameter. Differentiability within the open interval agrees there with ordinary differentiability.",
+      "correspondence": "A word basis realizes the tensor powers, counting measure realizes the Haar probability average, and spectral calculus realizes the two real powers. The convergence premise identifies the value selected by the limit definition.",
+      "definitions": "Section Two gives the Haar average in Equation Two dot One and defines the induced states in Equation Two dot Fourteen. Section Three takes the real logarithm of their trace overlap and normalizes by the copy number before passing to the limit.",
+      "hypotheses": "The frozen proposition ranges over finite unitary group actions and two positive definite trace-one states. It requires the normalized sequence to converge as a real sequence at each interior parameter, as provided by Lemma Three dot One for these faithful pairs.",
+      "reviewer": "site-review-XRRPoy5UiYf0csSRBS1WdcpPq9bol6hXztSC3PwrYe0",
+      "scope": "The finite discrete groups and faithful states in the target form a restriction of the compact-group setting of the original question. A counterexample in this restriction disproves the general differentiability expectation.",
+      "source_statement": "The opening paragraph of Section Seven on page twenty-six asks whether the asymptotic overlap for group-invariant state discrimination is differentiable throughout the open unit interval."
+    },
+    "dependencies": "The correspondence uses the Haar conditional expectation and induced states from Section Two, the logarithmic trace and limit from Section Three, and the finite-limit assertion for nonorthogonal input states in Lemma Three dot One. The frozen Lean file imports Mathlib.",
+    "domains": "The Hilbert space is finite dimensional over the complex numbers, the group acts by a unitary homomorphism, copy counts tend to infinity through natural numbers, and the parameter is real.",
+    "nonvacuity": "The trivial group acting on the one-dimensional Hilbert space with both densities equal to the identity gives normalized overlap identically zero and satisfies the convergence premise.",
+    "preparer": "site-publication-9c99c109c4ef2d4b1f13229976770b4d349727e1",
+    "reviewer": "site-review-XRRPoy5UiYf0csSRBS1WdcpPq9bol6hXztSC3PwrYe0",
+    "source_sha256": "94dee59809b8b51299ab7351acc07a0f6e1bdf966932b021cddbb66f9c6be13f",
+    "target_digest": "73f15f8164b725fd09f881aa7f33c029871a98d2e9ea7ac152a7e5fd70fb97c0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fumio Hiai",
+      "Milán Mosonyi",
+      "Masahito Hayashi"
+    ],
+    "locator": "§7, first paragraph, p. 26, “The main open question of the present work is to show that this is indeed the case.” Definitions in §2, p. 3, Eq. (2.1), and §3, p. 5, Eq. (3.1) and Lemma 3.1(1).",
+    "path": "README.md",
+    "prior_credit": "Hiai, Mosonyi and Hayashi ask the differentiability question in §7. The fixed TrureTuring theorem gives a four-dimensional faithful pair and a two-element permutation group for which the limit exists at every interior parameter and ψ is not differentiable at s = 1/2. Finite groups with their discrete topology are compact, so this also refutes the general differentiability expectation.",
+    "revision": "9c99c109c4ef2d4b1f13229976770b4d349727e1",
+    "sha256": "94dee59809b8b51299ab7351acc07a0f6e1bdf966932b021cddbb66f9c6be13f"
+  },
+  "source_digest": "94dee59809b8b51299ab7351acc07a0f6e1bdf966932b021cddbb66f9c6be13f",
+  "sources": {
+    "README.md": {
+      "sha256": "94dee59809b8b51299ab7351acc07a0f6e1bdf966932b021cddbb66f9c6be13f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Filter\nopen scoped BigOperators ComplexOrder MatrixOrder Topology\n\n/-- The tensor power in the basis of words of length `n`. -/\nnoncomputable def GroupInvariantPsi.tensorPower {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) (n : ℕ) :\n    Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=\n  fun x y => ∏ j, A (x j) (y j)\n\n/-- The uniform Haar average of tensor-power conjugates in Eq. (2.1). -/\nnoncomputable def GroupInvariantPsi.twirlPower {d : ℕ} {G : Type*} [Group G] [Fintype G]\n    (u : G →* unitary (Matrix (Fin d) (Fin d) ℂ))\n    (ρ : Matrix (Fin d) (Fin d) ℂ) (n : ℕ) :\n    Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=\n  (Fintype.card G : ℂ)⁻¹ • ∑ g : G,\n    GroupInvariantPsi.tensorPower (u g : Matrix (Fin d) (Fin d) ℂ) n *\n      GroupInvariantPsi.tensorPower ρ n *\n      (GroupInvariantPsi.tensorPower (u g : Matrix (Fin d) (Fin d) ℂ) n).conjTranspose\n\n/-- Real powers of positive definite matrices by spectral functional calculus. -/\nnoncomputable def GroupInvariantPsi.matrixPower {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℂ) (s : ℝ) : Matrix ι ι ℂ :=\n  cfc (fun t : ℝ => t ^ s) A\n\n/-- The finite-copy logarithmic trace overlap in §3. -/\nnoncomputable def GroupInvariantPsi.psiN {d : ℕ} {G : Type*} [Group G] [Fintype G]\n    (u : G →* unitary (Matrix (Fin d) (Fin d) ℂ))\n    (ρ₀ ρ₁ : Matrix (Fin d) (Fin d) ℂ) (n : ℕ) (s : ℝ) : ℝ :=\n  Real.log (Matrix.trace\n    (GroupInvariantPsi.matrixPower (GroupInvariantPsi.twirlPower u ρ₀ n) s *\n      GroupInvariantPsi.matrixPower (GroupInvariantPsi.twirlPower u ρ₁ n) (1 - s))).re\n\n/-- The limit in Eq. (3.1), with convergence required in the target. -/\nnoncomputable def GroupInvariantPsi.psi {d : ℕ} {G : Type*} [Group G] [Fintype G]\n    (u : G →* unitary (Matrix (Fin d) (Fin d) ℂ))\n    (ρ₀ ρ₁ : Matrix (Fin d) (Fin d) ℂ) (s : ℝ) : ℝ :=\n  limUnder atTop (fun n : ℕ => GroupInvariantPsi.psiN u ρ₀ ρ₁ n s / (n : ℝ))\n\n/-- The §7 differentiability assertion for finite groups and faithful states. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (G : Type) [Group G] [Fintype G]\n    (u : G →* unitary (Matrix (Fin d) (Fin d) ℂ))\n    (ρ₀ ρ₁ : Matrix (Fin d) (Fin d) ℂ),\n    ρ₀.PosDef → Matrix.trace ρ₀ = 1 →\n    ρ₁.PosDef → Matrix.trace ρ₁ = 1 →\n    (∀ s ∈ Set.Ioo (0 : ℝ) 1,\n      Tendsto (fun n : ℕ => GroupInvariantPsi.psiN u ρ₀ ρ₁ n s / (n : ℝ)) atTop\n        (𝓝 (GroupInvariantPsi.psi u ρ₀ ρ₁ s))) →\n    DifferentiableOn ℝ (GroupInvariantPsi.psi u ρ₀ ρ₁) (Set.Ioo 0 1)\n",
+    "state": "preparing",
+    "target_digest": "73f15f8164b725fd09f881aa7f33c029871a98d2e9ea7ac152a7e5fd70fb97c0"
+  },
+  "target_id": "proposition"
+}
