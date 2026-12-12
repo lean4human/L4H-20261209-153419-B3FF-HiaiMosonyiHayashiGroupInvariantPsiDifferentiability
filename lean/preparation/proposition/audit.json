@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The trivial group is included. When the dimension is zero, the trace-one premise later rules out the matrix pair.",
+      "clause": "unitary-action",
+      "conclusion": "These binders set the domain of the universal differentiability assertion for the designated finite-group restriction.",
+      "definitions": "An orthonormal basis identifies the finite-dimensional complex Hilbert space with the coordinate space indexed by Fin of the dimension.",
+      "dependencies": "The first paragraph of Section Two specifies the unitary representation and explains the use of a compact group.",
+      "hypotheses": "The group supplies a finite type and a group law. The monoid homomorphism supplies the group representation with values in the unitary matrices.",
+      "nonvacuity": "The trivial action in positive dimension is admissible, and a positive scalar density in dimension one supplies a trace-one state.",
+      "quantifiers": "Every natural dimension, finite group, unitary homomorphism, and ordered pair of matrices is quantified universally before the state and convergence premises.",
+      "scope_and_credit": "The authors use compact groups. Every finite group with its discrete topology is compact, so the frozen restriction is part of their question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient densities are outside the frozen premises. Trace one also excludes the empty-dimensional input.",
+      "clause": "faithful-states",
+      "conclusion": "The target requires differentiability for every faithful pair after the stated pointwise convergence condition is met.",
+      "definitions": "Faithfulness of a finite-dimensional density is positive definiteness together with the normalization of its trace to one.",
+      "dependencies": "Section Three starts with the null and alternative density matrices and discusses their supports. Lemma Three dot One provides finiteness for nonorthogonal states.",
+      "hypotheses": "Both inputs have full support. This ensures they are nonorthogonal and allows the finite-limit conclusion of Lemma Three dot One.",
+      "nonvacuity": "The normalized identity on any nonzero finite-dimensional space satisfies both positivity and trace normalization.",
+      "quantifiers": "The positivity and trace-one conditions apply separately to each of the two universally quantified input matrices.",
+      "scope_and_credit": "Faithfulness specifies the restriction that is tested by the Trureturing counterexample. The original question belongs to the three paper authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean defines a zeroth tensor power too. Differentiability uses a limit at infinity, which is independent of the zeroth term.",
+      "clause": "finite-haar-average",
+      "conclusion": "The resulting matrices are the two group-averaged tensor densities that appear in the logarithmic trace overlap.",
+      "definitions": "Tensor powers use the product of entries along a word. The sum multiplies the tensor state by the tensor representation and its adjoint and divides by the group cardinality.",
+      "dependencies": "Equation Two dot One describes the conditional expectation. Equation Two dot Fourteen and the beginning of Section Three identify its output on tensor densities.",
+      "hypotheses": "A group has an identity, so its cardinality is positive. Its Haar probability is uniform in the discrete topology.",
+      "nonvacuity": "Unitary conjugation preserves each tensor density’s trace and positive definiteness. Their uniform average is again a faithful density.",
+      "quantifiers": "The formula is used for each input state and each positive tensor copy count, with a sum over the full finite group.",
+      "scope_and_credit": "The finite sum is the discrete Haar case of the authors’ construction for compact groups. Neither input is required to be invariant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The requested differentiability uses only exponents from the open unit interval, and faithful densities have no zero spectral values.",
+      "clause": "spectral-powers",
+      "conclusion": "The trace of the product of the powers is a positive real number, as is seen by cyclically rewriting it as the trace of a positive definite sandwich.",
+      "definitions": "Continuous functional calculus evaluates the real scalar power on the positive spectrum of each Hermitian density matrix.",
+      "dependencies": "The definition preceding Equation Three dot One uses spectral powers. Positive spectra avoid its zero-eigenvalue convention.",
+      "hypotheses": "The input states are faithful and their averages remain positive definite, so the powers in the overlap are powers of positive definite matrices.",
+      "nonvacuity": "In dimension one both averaged densities can be the identity, whose powers have product trace one at every exponent.",
+      "quantifiers": "The real power construction applies to each of the two averaged densities, with exponents determined by the same interior parameter.",
+      "scope_and_credit": "The spectral construction represents the paper’s matrix powers in the faithful case selected for the frozen proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite-copy formulas in the manuscript begin at one copy. The value assigned to the first natural-number index in Lean does not affect the limit.",
+      "clause": "logarithmic-trace",
+      "conclusion": "The normalized quantity in the limit divides this finite-copy logarithm by the real copy count, as in Equation Three dot One.",
+      "definitions": "The null density has exponent equal to the parameter and the alternative density has complementary exponent. The natural logarithm is applied after taking the trace.",
+      "dependencies": "Page five defines the finite-copy logarithmic trace for the averaged densities and then its asymptotic normalization.",
+      "hypotheses": "Strict positivity of the trace makes its real part the positive scalar to which the real logarithm applies, including when the two powers do not commute.",
+      "nonvacuity": "Identical faithful densities give trace one at every interior parameter because the two powers of a single trace-one density multiply to that density.",
+      "quantifiers": "For every copy count and interior real parameter, the null and alternative averaged states supply the two factors in a single trace.",
+      "scope_and_credit": "These are the group-invariant overlaps of the original paper. Their unrestricted counterpart is a separate object introduced in Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The convergence statement needed for the target excludes the interval endpoints, and the finitely many early terms do not change the limit.",
+      "clause": "pointwise-convergence",
+      "conclusion": "The premise identifies the function whose differentiability will be tested. It does not ask for convergence that is uniform in the parameter.",
+      "definitions": "The limit is the selected real limit at the natural-number filter at infinity. The same normalized sequence is used in the convergence premise.",
+      "dependencies": "Equation Three dot One specifies the normalized limit, and Lemma Three dot One supplies existence and finiteness on the relevant domain.",
+      "hypotheses": "The premise requires convergence to the selected value. Lemma Three dot One gives a finite limit throughout the closed unit interval for nonorthogonal input states.",
+      "nonvacuity": "Full support implies nonorthogonality here, and the faithful-pair case of the paper’s lemma gives convergence on the entire required interval.",
+      "quantifiers": "For each allowed state pair and group action, convergence is required separately at every real parameter in the open unit interval.",
+      "scope_and_credit": "The explicit convergence premise gives the Lean limit its paper meaning and leaves the faithful finite-group question intact.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One half is an interior point and thus tests ordinary differentiability. The endpoints are outside the conclusion.",
+      "clause": "interior-differentiability",
+      "conclusion": "The Lean target states the positive universal assertion. The four-dimensional example refutes it by exhibiting different one-sided slopes at one half.",
+      "definitions": "DifferentiableOn over the real numbers takes a derivative within the open interval. Each of its points has a neighborhood in that interval.",
+      "dependencies": "Section Seven asks about differentiability throughout the open interval, and Remark Four dot Seven supplies its motivation in the exponent identities.",
+      "hypotheses": "The only premises are positive definiteness and trace one for both inputs and the explicit pointwise convergence of the normalized logarithmic overlap.",
+      "nonvacuity": "The cited example uses two positive trace-one diagonal densities and proves convergence on the full interior before comparing the slopes.",
+      "quantifiers": "The target is a universal implication for the representation and the faithful pair and gives differentiability at every interior point.",
+      "scope_and_credit": "Hiai, Mosonyi and Hayashi authored the question. Trureturing’s finite-group counterexample to the frozen assertion also lies in their compact-group setting.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a0cdc8b3482bf14eb42a57bbb6bbd0cb41c4b1d9b3815ca4cc57edcb0e6e45ea",
+  "repository": "lean4human/L4H-20261209-153419-B3FF-HiaiMosonyiHayashiGroupInvariantPsiDifferentiability",
+  "reviewer_operation": "site-review-XRRPoy5UiYf0csSRBS1WdcpPq9bol6hXztSC3PwrYe0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript records the finite-dimensional unitary setting, the faithful states, the tensor Haar densities, the two spectral powers and positive trace, the normalized real limit and the interior differentiability question. The proposal anchors each of these obligations to the exact Lean file. Equation Two dot One, Equation Two dot Fourteen, the definition preceding Equation Three dot One, that equation and Lemma Three dot One supply the definitions and convergence. The first paragraph of Section Seven supplies the positive differentiability assertion. The requested finite-group faithful-state restriction is explicit and still suffices for a counterexample to the authors’ compact-group question.",
+  "source_digest": "94dee59809b8b51299ab7351acc07a0f6e1bdf966932b021cddbb66f9c6be13f",
+  "target_id": "proposition"
+}

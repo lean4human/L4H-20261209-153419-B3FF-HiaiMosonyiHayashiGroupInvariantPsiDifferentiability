@@ -24,6 +24,30 @@
           "value": "判定能否在群不变判别的一般情形下，通过可微性推导注 4.7 中的 Chernoff 与 Hoeffding 误差指数恒等式。"
         }
       },
+      "review": {
+        "boundary_cases": "No derivative at zero or one is required. The value at copy count zero has no effect on convergence at infinity. In dimension zero a trace-one matrix cannot exist.",
+        "correspondence": {
+          "conclusion": "The proposition asserts real differentiability at every interior parameter. Differentiability within the open interval agrees there with ordinary differentiability.",
+          "correspondence": "A word basis realizes the tensor powers, counting measure realizes the Haar probability average, and spectral calculus realizes the two real powers. The convergence premise identifies the value selected by the limit definition.",
+          "definitions": "Section Two gives the Haar average in Equation Two dot One and defines the induced states in Equation Two dot Fourteen. Section Three takes the real logarithm of their trace overlap and normalizes by the copy number before passing to the limit.",
+          "hypotheses": "The frozen proposition ranges over finite unitary group actions and two positive definite trace-one states. It requires the normalized sequence to converge as a real sequence at each interior parameter, as provided by Lemma Three dot One for these faithful pairs.",
+          "reviewer": "site-review-XRRPoy5UiYf0csSRBS1WdcpPq9bol6hXztSC3PwrYe0",
+          "scope": "The finite discrete groups and faithful states in the target form a restriction of the compact-group setting of the original question. A counterexample in this restriction disproves the general differentiability expectation.",
+          "source_statement": "The opening paragraph of Section Seven on page twenty-six asks whether the asymptotic overlap for group-invariant state discrimination is differentiable throughout the open unit interval."
+        },
+        "dependencies": "The correspondence uses the Haar conditional expectation and induced states from Section Two, the logarithmic trace and limit from Section Three, and the finite-limit assertion for nonorthogonal input states in Lemma Three dot One. The frozen Lean file imports Mathlib.",
+        "domains": "The Hilbert space is finite dimensional over the complex numbers, the group acts by a unitary homomorphism, copy counts tend to infinity through natural numbers, and the parameter is real.",
+        "evidence": {
+          "audit_sha256": "19ee57d5a8e2a39aa1781b4fc3c56f3200874260d0fbf5f8410dc561c54fc1c7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a0cdc8b3482bf14eb42a57bbb6bbd0cb41c4b1d9b3815ca4cc57edcb0e6e45ea"
+        },
+        "nonvacuity": "The trivial group acting on the one-dimensional Hilbert space with both densities equal to the identity gives normalized overlap identically zero and satisfies the convergence premise.",
+        "preparer": "site-publication-9c99c109c4ef2d4b1f13229976770b4d349727e1",
+        "reviewer": "site-review-XRRPoy5UiYf0csSRBS1WdcpPq9bol6hXztSC3PwrYe0",
+        "source_sha256": "94dee59809b8b51299ab7351acc07a0f6e1bdf966932b021cddbb66f9c6be13f",
+        "target_digest": "73f15f8164b725fd09f881aa7f33c029871a98d2e9ea7ac152a7e5fd70fb97c0"
+      },
       "source": {
         "authors": [
           "Fumio Hiai",
@@ -36,7 +60,7 @@
         "revision": "9c99c109c4ef2d4b1f13229976770b4d349727e1",
         "sha256": "94dee59809b8b51299ab7351acc07a0f6e1bdf966932b021cddbb66f9c6be13f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "73f15f8164b725fd09f881aa7f33c029871a98d2e9ea7ac152a7e5fd70fb97c0"
     }
   }
